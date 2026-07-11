@@ -1,43 +1,44 @@
-<!doctype html>
-<html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <link rel="stylesheet" href="/src/styles.css" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Tauri App</title>
-    <script type="module" src="/src/main.ts" defer></script>
-  </head>
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <link rel="stylesheet" href="/src/styles.css" />
+  <title>Tauri製 CSVツールサンプル</title>
+  <script type="module" src="/src/main.ts" defer></script>
+</head>
+<body>
 
-  <body>
-    <main class="container">
-      <h1>Welcome to Tauri</h1>
+<!-- フォルダ入力エリア（常時表示） -->
+<div class="section">
+  <label style="display: block; margin-bottom: 5px; font-weight: bold;">SQLフォルダ</label>
+  <div class="input-group">
+    <input type="text" id="input-path" placeholder="フォルダのパスを入力してください">
+    <button id="btn-select" title="フォルダを選択">📁 参照</button>
+  </div>
+</div>
 
-      <div class="row">
-        <a href="https://vite.dev" target="_blank">
-          <img src="/src/assets/vite.svg" class="logo vite" alt="Vite logo" />
-        </a>
-        <a href="https://tauri.app" target="_blank">
-          <img
-            src="/src/assets/tauri.svg"
-            class="logo tauri"
-            alt="Tauri logo"
-          />
-        </a>
-        <a href="https://www.typescriptlang.org/docs" target="_blank">
-          <img
-            src="/src/assets/typescript.svg"
-            class="logo typescript"
-            alt="typescript logo"
-          />
-        </a>
-      </div>
-      <p>Click on the Tauri logo to learn more about the framework</p>
+<!-- 【状態1】初期表示 / フォルダ変更時：実行ボタンのみ -->
+<div class="section" id="action-area">
+  <button id="btn-start" disabled>パスを指定してください</button>
+</div>
 
-      <form class="row" id="greet-form">
-        <input id="greet-input" placeholder="Enter a name..." />
-        <button type="submit">Greet</button>
-      </form>
-      <p id="greet-msg"></p>
-    </main>
-  </body>
+<!-- 【状態2】実行中：プログレスバーのみ -->
+<div class="section" id="progress-area">
+  <label style="display: block; margin-bottom: 5px;">進捗状況: <span id="progressing-file">処理中のファイル名</span></label>
+
+  <div class="flex-container">
+    <progress id="progress-bar" value="0" max="100"></progress>
+    <span id="progress-text" class="flex-shrink-0">0%</span>
+  </div>
+</div>
+
+<!-- 【状態3】完了後：メッセージとリンクのみ -->
+<div class="section" id="complete-area">
+  <!--     <div class="flex-container"> -->
+  <p id="complete-msg">処理が完了しました！</p>
+  <span id="csv-link">📄 CSVを開く</span>
+  <span id="csv-folder-link">📁 フォルダを開く</span>
+  <!--         </div> -->
+</div>
+</body>
 </html>
